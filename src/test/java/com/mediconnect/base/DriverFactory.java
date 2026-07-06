@@ -9,6 +9,7 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import com.mediconnect.utils.ConfigReader;
 
 public final class DriverFactory {
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
@@ -32,7 +33,7 @@ public final class DriverFactory {
     }
 
     public static String baseUrl() {
-        return System.getProperty("baseUrl", "https://healthcare-management-system-mediconnect.vercel.app");
+        return System.getProperty("baseUrl", ConfigReader.getProperty("uiBaseUrl"));
     }
 
     private static WebDriver createDriver() {

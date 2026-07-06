@@ -3,22 +3,31 @@ package com.mediconnect.tests;
 import com.mediconnect.base.BaseTest;
 import com.mediconnect.base.DriverFactory;
 import com.mediconnect.pages.RegistrationPage;
+import com.mediconnect.dataprovider.JsonDataProviders;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class RegistrationUiTest extends BaseTest {
-    @Test
-    public void validPatientRegistrationEnablesSubmit() {
+    @Test(dataProvider = "patientRegistrationData", dataProviderClass = JsonDataProviders.class)
+    public void validPatientRegistrationEnablesSubmit(
+            String name,
+            String email,
+            String gender,
+            String age,
+            String mobile,
+            String address,
+            String password
+    ) {
         RegistrationPage registrationPage = new RegistrationPage(DriverFactory.getDriver()).open();
 
         registrationPage.fillUserRegistration(
-                "Priya Patient",
-                "priya.patient@example.com",
-                "Female",
-                "28",
-                "9876543210",
-                "Mumbai",
-                "Patient@123"
+                name,
+                email,
+                gender,
+                age,
+                mobile,
+                address,
+                password
         );
         registrationPage.acceptTerms();
 

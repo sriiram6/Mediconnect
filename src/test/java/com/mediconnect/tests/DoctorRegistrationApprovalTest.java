@@ -5,32 +5,14 @@ import com.mediconnect.base.DriverFactory;
 import com.mediconnect.pages.AdminDoctorApprovalsPage;
 import com.mediconnect.pages.LoginPage;
 import com.mediconnect.pages.RegistrationPage;
+import com.mediconnect.dataprovider.JsonDataProviders;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 public class DoctorRegistrationApprovalTest extends BaseTest {
-    @DataProvider(name = "doctorRegistrationApprovalData")
-    public Object[][] doctorRegistrationApprovalData() {
-        String uniqueId = String.valueOf(System.currentTimeMillis());
-        return new Object[][]{
-                {
-                        "Dr Auto " + uniqueId,
-                        "doctor.auto." + uniqueId + "@example.com",
-                        "Male",
-                        "98765" + uniqueId.substring(uniqueId.length() - 5),
-                        "Scientist",
-                        "5",
-                        "Automation Hospital",
-                        "Bangalore",
-                        "Doctor@123",
-                        "admin@mediconnect.com",
-                        "Admin@123"
-                }
-        };
-    }
 
-    @Test(dataProvider = "doctorRegistrationApprovalData")
+    @Test(dataProvider = "doctorRegistrationApprovalData", dataProviderClass = JsonDataProviders.class)
     public void doctorCanRegisterAndAdminCanApproveDoctor(
             String doctorName,
             String doctorEmail,

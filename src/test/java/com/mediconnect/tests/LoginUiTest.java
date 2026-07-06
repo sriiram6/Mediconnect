@@ -3,40 +3,13 @@ package com.mediconnect.tests;
 import com.mediconnect.base.BaseTest;
 import com.mediconnect.base.DriverFactory;
 import com.mediconnect.pages.LoginPage;
+import com.mediconnect.dataprovider.JsonDataProviders;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 public class LoginUiTest extends BaseTest {
-    @DataProvider(name = "validCredentials")
-    public Object[][] validCredentials() {
-        return new Object[][]{
-                {"patient", "john@gmail.com", "John@123", "/userdashboard"},
-                {"doctor", "praveendu@gmail.com", "Praveen@123", "/doctordashboard"},
-                {"admin", "admin@mediconnect.com", "Admin@123", "/admindashboard"}
-        };
-    }
 
-    @DataProvider(name = "invalidCredentials")
-    public Object[][] invalidCredentials() {
-        return new Object[][]{
-                {"patient", "john@gmail.com", "Wrong@123", "Bad credentials"},
-                {"patient", "unknown.patient@example.com", "John@123", "Bad credentials"},
-                {"doctor", "praveendu@gmail.com", "Wrong@123", "Bad credentials"},
-                {"doctor", "unknown.doctor@example.com", "Praveen@123", "Bad credentials"},
-                {"admin", "admin@mediconnect.com", "Wrong@123", "Bad admin credentials"},
-                {"admin", "unknown.admin@example.com", "Admin@123", "Bad admin credentials"}
-        };
-    }
-
-    @DataProvider(name = "invalidEmailFormats")
-    public Object[][] invalidEmailFormats() {
-        return new Object[][]{
-                {"patient", "john", "John@123"},
-                {"doctor", "praveendu", "Praveen@123"},
-                {"admin", "admin", "Admin@123"}
-        };
-    }
 
     @Test
     public void loginRoleTabsDisplayCorrectForms() {
@@ -60,7 +33,7 @@ public class LoginUiTest extends BaseTest {
         Assert.assertTrue(loginPage.isSignInDisabled(), "Sign In should stay disabled for invalid email");
     }
 
-    @Test(dataProvider = "validCredentials")
+    @Test(dataProvider = "validCredentials", dataProviderClass = JsonDataProviders.class)
     public void validUserCredentialsNavigateToDashboard(String role, String email, String password, String expectedPath) {
         LoginPage loginPage = new LoginPage(DriverFactory.getDriver()).open();
 
@@ -73,7 +46,7 @@ public class LoginUiTest extends BaseTest {
         );
     }
 
-    @Test(dataProvider = "invalidCredentials")
+    @Test(dataProvider = "invalidCredentials", dataProviderClass = JsonDataProviders.class)
     public void invalidCredentialsShowLoginError(String role, String email, String password, String expectedMessage) {
         LoginPage loginPage = new LoginPage(DriverFactory.getDriver()).open();
 
@@ -85,7 +58,7 @@ public class LoginUiTest extends BaseTest {
         );
     }
 
-    @Test(dataProvider = "invalidEmailFormats")
+    @Test(dataProvider = "invalidEmailFormats", dataProviderClass = JsonDataProviders.class)
     public void invalidEmailFormatsKeepSignInDisabled(String role, String email, String password) {
         LoginPage loginPage = new LoginPage(DriverFactory.getDriver()).open();
 

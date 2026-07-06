@@ -6,6 +6,7 @@ import com.mediconnect.pages.BookAppointmentPage;
 import com.mediconnect.pages.DoctorAppointmentsPage;
 import com.mediconnect.pages.LoginPage;
 import com.mediconnect.pages.ScheduleSlotsPage;
+import com.mediconnect.dataprovider.JsonDataProviders;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -13,25 +14,8 @@ import org.testng.annotations.Test;
 import java.time.LocalDate;
 
 public class DoctorPatientAppointmentFlowTest extends BaseTest {
-    @DataProvider(name = "appointmentFlowData")
-    public Object[][] appointmentFlowData() {
-        String date = LocalDate.now().plusDays(21).toString();
-        return new Object[][]{
-                {
-                        "praveendu@gmail.com",
-                        "Praveen@123",
-                        "praveen",
-                        "scientist",
-                        "AM slot",
-                        date,
-                        "john@gmail.com",
-                        "John@123",
-                        "Consultation request for scientist doctor Praveen from John"
-                }
-        };
-    }
 
-    @Test(dataProvider = "appointmentFlowData")
+    @Test(dataProvider = "appointmentFlowData", dataProviderClass = JsonDataProviders.class)
     public void doctorSchedulesSlotPatientBooksAndDoctorAccepts(
             String doctorEmail,
             String doctorPassword,

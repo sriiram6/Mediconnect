@@ -1,32 +1,4 @@
-Feature: MediConnect frontend UI
-
-  Scenario: Open welcome page and navigate to patient login
-    Given I open the MediConnect welcome page
-    Then the welcome page should show the MediConnect hero
-    When I navigate to login from the welcome page
-    Then the patient login form should be displayed
-
-  Scenario Outline: Login role tabs show matching forms
-    Given I open the MediConnect welcome page
-    When I navigate to login from the welcome page
-    And I switch to the "<role>" login tab
-    Then the login form title should be "<title>"
-
-    Examples:
-      | role    | title         |
-      | patient | Patient Login |
-      | doctor  | Doctor Login  |
-      | admin   | Admin Login   |
-
-  Scenario: Patient registration form can be completed with valid UI data
-    Given I open the registration page
-    When I fill valid patient registration details
-    Then the patient registration submit button should be enabled
-
-  Scenario: Doctor registration form can be completed with valid UI data
-    Given I open the registration page
-    When I fill valid doctor registration details
-    Then the doctor registration submit button should be enabled
+Feature: MediConnect Login
 
   Scenario Outline: Valid users can login and reach their dashboard
     Given I open the login page
